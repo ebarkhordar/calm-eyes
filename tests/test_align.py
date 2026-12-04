@@ -20,3 +20,11 @@ def test_smoothing_stops_at_cuts():
     pts[5:] = 100.0  # a jump at a cut
     out = smooth_landmarks(pts, frames, cuts={5}, half=3)
     assert np.allclose(out[:5], 0) and np.allclose(out[5:], 100)
+
+
+def test_frame_rate_snaps_to_standard_rates():
+    from calm_eyes.render import frame_rate
+    assert frame_rate(59.995) == "60/1"
+    assert frame_rate(29.97) == "30000/1001"
+    assert frame_rate(25.0) == "25/1"
+    assert frame_rate(12.5) == "12.500000"

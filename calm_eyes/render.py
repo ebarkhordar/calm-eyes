@@ -61,12 +61,21 @@ def smooth_landmarks(pts: np.ndarray, frames: np.ndarray, cuts, half: int = 3) -
     return out
 
 
+def frame_rate(fps: float) -> str:
+    """Phone footage often averages 59.995 fps; write it as the standard rate it is meant to be."""
+    rates = ((24000, 1001), (24, 1), (25, 1), (30000, 1001), (30, 1), (50, 1), (60000, 1001), (60, 1))
+    num, den = min(rates, key=lambda r: abs(fps - r[0] / r[1]))
+    if abs(fps - num / den) / (num / den) < 0.0005:
+        return f"{num}/{den}"
+    return f"{fps:.6f}"
+
+
 def _encoder(path, width, height, fps, source, crf, preset):
     if not shutil.which("ffmpeg"):
         raise SystemExit("ffmpeg is needed on PATH")
     return subprocess.Popen([
         "ffmpeg", "-v", "error", "-y",
-        "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}", "-r", f"{fps:.6f}", "-i", "-",
+        "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}", "-r", frame_rate(fps), "-i", "-",
         "-i", str(source), "-map", "0:v", "-map", "1:a?", "-c:a", "copy",
         "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p",
         "-movflags", "+faststart", str(path),
