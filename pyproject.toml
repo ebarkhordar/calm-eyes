@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calm-eyes"
+dynamic = ["version"]
+description = "Remove nervous blinking and eyelid flutter from talking-head videos"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "mediapipe>=0.10.14",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+calm-eyes = "calm_eyes.cli:main"
+
+[tool.setuptools]
+packages = ["calm_eyes"]
+
+[tool.setuptools.dynamic]
+version = {attr = "calm_eyes.__version__"}
