@@ -6,6 +6,8 @@ seconds, so you don't end up with a stare.
 
 ![before and after](docs/demo.gif)
 
+Left as filmed, right after calm-eyes. The red dot marks frames whose eyes were repainted.
+
 I wrote it for a product video in which I blinked two to four times a second. The generative video
 tools I tried either changed nothing or re-rendered my whole face at a lower resolution. This runs
 on your own machine, takes a few minutes for a 40-second clip, and the video never leaves it.
